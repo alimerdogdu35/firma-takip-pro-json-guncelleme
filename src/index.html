@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firma Takip Pro</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div>
+        <h1>Firma Takip Pro 1.0</h1>
+        <p>Modern, hızlı ve filtrelenebilir müşteri takip paneli</p>
+      </div>
+      <div class="header-actions">
+        <button id="importBtn" class="btn primary">Yeni JSON Yükle</button>
+        <button id="appendImportBtn" class="btn ghost">Aktif Listeye Ekle</button>
+        <button id="clearAllDataBtn" class="btn danger">Tüm JSON Verilerini Temizle</button>
+        <button id="backupBtn" class="btn ghost">Yedek Al</button>
+      </div>
+    </header>
+
+    <section class="panel dataset-panel">
+      <div class="field dataset-field">
+        <label>Aktif JSON Listesi</label>
+        <select id="datasetSelect"></select>
+      </div>
+      <div class="dataset-help">
+        <strong>Yeni JSON Yükle</strong> ayrı liste oluşturur. <strong>Aktif Listeye Ekle</strong> seçili listenin üstüne ekler.
+      </div>
+    </section>
+
+    <section class="panel filters">
+      <div class="field wide">
+        <label>Arama</label>
+        <input id="searchInput" type="text" placeholder="İşletme adı, telefon, adres, not..." />
+      </div>
+      <div class="field">
+        <label>İl</label>
+        <select id="citySelect"></select>
+      </div>
+      <div class="field">
+        <label>İlçe</label>
+        <select id="districtSelect"></select>
+      </div>
+      <div class="field">
+        <label>Website</label>
+        <select id="websiteSelect">
+          <option value="">Tümü</option>
+          <option value="Var">Var</option>
+          <option value="Yok">Yok</option>
+        </select>
+      </div>
+      <div class="field action-field">
+        <button id="clearFiltersBtn" class="btn ghost full">Temizle</button>
+      </div>
+    </section>
+
+    <section class="stats" id="statsGrid"></section>
+
+    <nav class="tabs" id="tabs"></nav>
+
+    <main class="layout">
+      <section class="panel table-panel">
+        <div class="table-toolbar">
+          <div class="quick-actions">
+            <button class="btn primary small" data-quick-status="İlgileniyor">İlgileniyor</button>
+            <button class="btn danger small" data-quick-status="Reddedildi">Reddedildi</button>
+            <button class="btn primary small" data-quick-status="Toplantı planlandı">Toplantı planlandı</button>
+          </div>
+          <div class="toolbar-note">Durum sütunundan da hızlı değiştirilebilir.</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>İşletme Adı</th>
+                <th>İl</th>
+                <th>İlçe</th>
+                <th>Telefon</th>
+                <th>Website</th>
+                <th>Web</th>
+                <th>Adres</th>
+                <th>Durum</th>
+                <th>Görüşme Tarihi</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="panel detail-panel">
+        <div class="detail-header">
+          <h2>Kayıt Detayı</h2>
+          <span id="selectedBadge" class="badge muted">Kayıt seçilmedi</span>
+        </div>
+
+        <div id="detailSummary" class="detail-summary empty">
+          Bir kayıt seçildiğinde detaylar burada görünür.
+        </div>
+
+        <div class="detail-form">
+          <div class="field">
+            <label>Durum</label>
+            <select id="statusSelect">
+              <option>Yeni</option>
+              <option>İlgileniyor</option>
+              <option>Reddedildi</option>
+              <option>Toplantı planlandı</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Görüşme Tarihi</label>
+            <input id="meetingInput" type="datetime-local" step="60" />
+          </div>
+          <div class="field full">
+            <label>Not</label>
+            <textarea id="noteInput" rows="5"></textarea>
+          </div>
+          <div class="field full">
+            <label>Arama Geçmişi</label>
+            <textarea id="historyInput" rows="8"></textarea>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button id="saveBtn" class="btn primary">Kaydet / Güncelle</button>
+          <button id="openWebsiteBtn" class="btn ghost">Siteyi Aç</button>
+          <button id="deleteBtn" class="btn danger">Kayıt Sil</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>
